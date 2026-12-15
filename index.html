@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Azure AI Fundamentals (AI-900 / AI-901) 시험 준비 가이드</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Pretendard & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Noto Sans KR"', 'Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        azure: {
+                            50: '#f0f7ff',
+                            100: '#e0effe',
+                            200: '#bae0fd',
+                            500: '#0078d4', // Microsoft Azure Primary Blue
+                            600: '#006cbe',
+                            700: '#005a9e',
+                            800: '#004578',
+                            900: '#002050',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased selection:bg-azure-500 selection:text-white min-h-screen flex flex-col">
+
+    <!-- 상단 네비게이션 / 브랜드 바 -->
+    <header class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-sm">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+            <div class="flex items-center space-x-2.5">
+                <!-- Microsoft 스타일 4색 그리드 아이콘 -->
+                <div class="grid grid-cols-2 gap-0.5 w-5 h-5 shrink-0" aria-hidden="true">
+                    <span class="bg-[#f25022] rounded-[1px]"></span>
+                    <span class="bg-[#7fba00] rounded-[1px]"></span>
+                    <span class="bg-[#00a4ef] rounded-[1px]"></span>
+                    <span class="bg-[#ffb900] rounded-[1px]"></span>
+                </div>
+                <span class="font-bold text-slate-800 text-sm sm:text-base tracking-tight">Microsoft Learn 학생 안내</span>
+            </div>
+
+            <!-- 페이지 주소 복사 버튼 -->
+            <button 
+                id="copyUrlBtn"
+                type="button"
+                onclick="copyPageUrl()"
+                class="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs sm:text-sm font-medium text-azure-700 bg-azure-50 hover:bg-azure-100 active:bg-azure-200 border border-azure-200 rounded-lg transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-azure-500 focus:ring-offset-1 cursor-pointer"
+                aria-label="현재 페이지 주소 복사하기"
+            >
+                <svg class="w-4 h-4 text-azure-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path>
+                </svg>
+                <span>페이지 주소 복사하기</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- 히어로 (안내 헤더) 섹션 -->
+    <section class="bg-gradient-to-br from-azure-900 via-azure-800 to-azure-600 text-white py-12 sm:py-16 px-4 sm:px-6 relative overflow-hidden">
+        <!-- 배경 장식 패턴 -->
+        <div class="absolute inset-0 opacity-10 pointer-events-none">
+            <svg class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <pattern id="grid-pattern" width="40" height="40" patternUnits="userSpaceOnUse">
+                        <path d="M 40 0 L 0 0 0 40" fill="none" stroke="white" stroke-width="1"/>
+                    </pattern>
+                </defs>
+                <rect width="100%" height="100%" fill="url(#grid-pattern)" />
+            </svg>
+        </div>
+
+        <div class="max-w-4xl mx-auto relative z-10">
+            <!-- 배지 -->
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 backdrop-blur-sm border border-white/25 text-azure-100 text-xs sm:text-sm font-medium mb-4">
+                <svg class="w-4 h-4 text-sky-300" fill="currentColor" viewBox="0 0 20 20">
+                    <path fill-rule="evenodd" d="M6.267 3.455a3.066 3.066 0 001.745-.723 3.066 3.066 0 013.976 0 3.066 3.066 0 001.745.723 3.066 3.066 0 012.812 2.812c.051.643.304 1.254.723 1.745a3.066 3.066 0 010 3.976 3.066 3.066 0 00-.723 1.745 3.066 3.066 0 01-2.812 2.812 3.066 3.066 0 00-1.745.723 3.066 3.066 0 01-3.976 0 3.066 3.066 0 00-1.745-.723 3.066 3.066 0 01-2.812-2.812 3.066 3.066 0 00-.723-1.745 3.066 3.066 0 010-3.976 3.066 3.066 0 00.723-1.745 3.066 3.066 0 012.812-2.812zm7.44 5.252a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
+                </svg>
+                <span>Microsoft 공식 자격증 시험 안내</span>
+            </div>
+
+            <!-- 제목 -->
+            <h1 class="text-2xl sm:text-4xl font-bold tracking-tight leading-snug mb-4">
+                Azure AI Fundamentals <span class="text-sky-300 block sm:inline">(AI-900 / AI-901)</span> 시험 준비 가이드
+            </h1>
+
+            <!-- 부제 -->
+            <p class="text-azure-100 text-sm sm:text-lg max-w-2xl leading-relaxed font-normal">
+                아래 공식 링크를 클릭하여 시험 정보 확인부터 무료 연습 평가, 실제 시험 환경 체험까지 한 번에 준비하세요.
+            </p>
+        </div>
+    </section>
+
+    <!-- 메인 콘텐츠 영역 -->
+    <main class="flex-grow max-w-4xl w-full mx-auto px-4 sm:px-6 py-8 sm:py-12 space-y-10">
+
+        <!-- 섹션 1: 핵심 참고 자료 (공식 링크) -->
+        <section aria-labelledby="official-links-heading">
+            <div class="flex items-center justify-between border-b border-slate-200 pb-3 mb-6">
+                <div class="flex items-center gap-2.5">
+                    <span class="flex items-center justify-center w-8 h-8 rounded-lg bg-azure-100 text-azure-600">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"></path>
+                        </svg>
+                    </span>
+                    <h2 id="official-links-heading" class="text-lg sm:text-xl font-bold text-slate-900">
+                        참고 자료 (공식 링크)
+                    </h2>
+                </div>
+                <span class="text-xs font-medium text-slate-500 bg-slate-100 px-2.5 py-1 rounded-md">
+                    총 5개 필수 링크
+                </span>
+            </div>
+
+            <!-- 5가지 공식 링크 카드 리스트 -->
+            <div class="grid grid-cols-1 gap-4">
+                
+                <!-- 카드 1: AI-901 공식 시험 페이지 -->
+                <a href="https://learn.microsoft.com/ko-kr/credentials/certifications/exams/ai-901/" 
+                   target="_blank" 
+                   rel="noopener noreferrer"
+                   class="group block bg-white rounded-xl border border-slate-200 hover:border-azure-500 p-5 sm:p-6 shadow-sm hover:shadow-md transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-azure-500">
+                    <div class="flex items-start justify-between gap-4">
+                        <div class="flex items-start gap-4">
+                            <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-azure-50 group-hover:bg-azure-500 text-azure-600 group-hover:text-white flex items-center justify-center shrink-0 transition-colors duration-200">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                                </svg>
+                            </div>
+                            <div>
+                                <div class="flex flex-wrap items-center gap-2 mb-1">
+                                    <span class="text-xs font-semibold px-2 py-0.5 rounded bg-azure-100 text-azure-700">STEP 1 · 시험 접수</span>
+                                </div>
+                                <h3 class="text-base sm:text-lg font-bold text-azure-600 group-hover:text-azure-700 group-hover:underline decoration-2 underline-offset-4 flex items-center gap-1.5">
+                                    <span>AI-901 공식 시험 페이지</span>
+                                    <span class="text-lg leading-none transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true">↗</span>
+                                </h3>
+                                <p class="text-slate-600 text-sm mt-1.5 leading-relaxed">
+                                    시험 개요, 응시 방법, 시험 일정 예약 및 공식 안내 확인
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- 카드 2: AI-901 공식 스터디 가이드 -->
+                <a href="https://learn.microsoft.com/ko-kr/credentials/certifications/resources/study-guides/ai-901" 
+                   target="_blank" 
+                   rel="noopener noreferrer"
+                   class="group block bg-white rounded-xl border border-slate-200 hover:border-azure-500 p-5 sm:p-6 shadow-sm hover:shadow-md transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-azure-500">
+                    <div class="flex items-start justify-between gap-4">
+                        <div class="flex items-start gap-4">
+                            <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-azure-50 group-hover:bg-azure-500 text-azure-600 group-hover:text-white flex items-center justify-center shrink-0 transition-colors duration-200">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path>
+                                </svg>
+                            </div>
+                            <div>
+                                <div class="flex flex-wrap items-center gap-2 mb-1">
+                                    <span class="text-xs font-semibold px-2 py-0.5 rounded bg-indigo-50 text-indigo-700">STEP 2 · 출제 범위</span>
+                                </div>
+                                <h3 class="text-base sm:text-lg font-bold text-azure-600 group-hover:text-azure-700 group-hover:underline decoration-2 underline-offset-4 flex items-center gap-1.5">
+                                    <span>AI-901 공식 스터디 가이드</span>
+                                    <span class="text-lg leading-none transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true">↗</span>
+                                </h3>
+                                <p class="text-slate-600 text-sm mt-1.5 leading-relaxed">
+                                    출제 영역별 세부 평가 기준(Skills measured) 및 핵심 학습 범위 확인
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- 카드 3: AI Skills Navigator — 무료 연습 평가 -->
+                <a href="https://aiskillsnavigator.microsoft.com/" 
+                   target="_blank" 
+                   rel="noopener noreferrer"
+                   class="group block bg-white rounded-xl border border-slate-200 hover:border-azure-500 p-5 sm:p-6 shadow-sm hover:shadow-md transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-azure-500">
+                    <div class="flex items-start justify-between gap-4">
+                        <div class="flex items-start gap-4">
+                            <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-azure-50 group-hover:bg-azure-500 text-azure-600 group-hover:text-white flex items-center justify-center shrink-0 transition-colors duration-200">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"></path>
+                                </svg>
+                            </div>
+                            <div>
+                                <div class="flex flex-wrap items-center gap-2 mb-1">
+                                    <span class="text-xs font-semibold px-2 py-0.5 rounded bg-emerald-50 text-emerald-700">STEP 3 · 실전 모의고사</span>
+                                </div>
+                                <h3 class="text-base sm:text-lg font-bold text-azure-600 group-hover:text-azure-700 group-hover:underline decoration-2 underline-offset-4 flex items-center gap-1.5">
+                                    <span>AI Skills Navigator — 무료 연습 평가</span>
+                                    <span class="text-lg leading-none transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true">↗</span>
+                                </h3>
+                                <p class="text-slate-600 text-sm mt-1.5 leading-relaxed">
+                                    Microsoft 공식 AI 역량 진단 및 무료 연습 평가 문제 풀이
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- 카드 4: Exam Sandbox — 시험 환경 체험 -->
+                <a href="https://aka.ms/examdemo" 
+                   target="_blank" 
+                   rel="noopener noreferrer"
+                   class="group block bg-white rounded-xl border border-slate-200 hover:border-azure-500 p-5 sm:p-6 shadow-sm hover:shadow-md transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-azure-500">
+                    <div class="flex items-start justify-between gap-4">
+                        <div class="flex items-start gap-4">
+                            <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-azure-50 group-hover:bg-azure-500 text-azure-600 group-hover:text-white flex items-center justify-center shrink-0 transition-colors duration-200">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+                                </svg>
+                            </div>
+                            <div>
+                                <div class="flex flex-wrap items-center gap-2 mb-1">
+                                    <span class="text-xs font-semibold px-2 py-0.5 rounded bg-amber-50 text-amber-700">STEP 4 · 화면 미리보기</span>
+                                </div>
+                                <h3 class="text-base sm:text-lg font-bold text-azure-600 group-hover:text-azure-700 group-hover:underline decoration-2 underline-offset-4 flex items-center gap-1.5">
+                                    <span>Exam Sandbox — 시험 환경 체험</span>
+                                    <span class="text-lg leading-none transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true">↗</span>
+                                </h3>
+                                <p class="text-slate-600 text-sm mt-1.5 leading-relaxed">
+                                    실제 시험 화면 구성, 문제 유형, 인터페이스 미리 체험하기
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- 카드 5: Microsoft Certified: Azure AI Fundamentals 자격 페이지 -->
+                <a href="https://learn.microsoft.com/ko-kr/credentials/certifications/azure-ai-fundamentals/" 
+                   target="_blank" 
+                   rel="noopener noreferrer"
+                   class="group block bg-white rounded-xl border border-slate-200 hover:border-azure-500 p-5 sm:p-6 shadow-sm hover:shadow-md transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-azure-500">
+                    <div class="flex items-start justify-between gap-4">
+                        <div class="flex items-start gap-4">
+                            <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-azure-50 group-hover:bg-azure-500 text-azure-600 group-hover:text-white flex items-center justify-center shrink-0 transition-colors duration-200">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path>
+                                </svg>
+                            </div>
+                            <div>
+                                <div class="flex flex-wrap items-center gap-2 mb-1">
+                                    <span class="text-xs font-semibold px-2 py-0.5 rounded bg-sky-50 text-sky-700">자격증 홈 · 무료 학습</span>
+                                </div>
+                                <h3 class="text-base sm:text-lg font-bold text-azure-600 group-hover:text-azure-700 group-hover:underline decoration-2 underline-offset-4 flex items-center gap-1.5">
+                                    <span>Microsoft Certified: Azure AI Fundamentals 자격 페이지</span>
+                                    <span class="text-lg leading-none transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true">↗</span>
+                                </h3>
+                                <p class="text-slate-600 text-sm mt-1.5 leading-relaxed">
+                                    자격증 취득 조건, 공식 무료 학습 모듈(Microsoft Learn) 및 자격 정보
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </a>
+
+            </div>
+        </section>
+
+        <!-- 섹션 2: 학생용 시험 준비 체크리스트 & 안내 -->
+        <section aria-labelledby="checklist-heading" class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-5">
+                <div>
+                    <h2 id="checklist-heading" class="text-lg sm:text-xl font-bold text-slate-900 flex items-center gap-2">
+                        <svg class="w-5 h-5 text-azure-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                        </svg>
+                        <span>학생용 시험 준비 체크리스트</span>
+                    </h2>
+                    <p class="text-xs sm:text-sm text-slate-500 mt-1">
+                        각 단계를 클릭하여 나의 시험 준비 진행 상황을 체크해 보세요.
+                    </p>
+                </div>
+                <!-- 진행률 뱃지 -->
+                <div class="inline-flex items-center gap-2 bg-azure-50 text-azure-700 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold self-start sm:self-auto">
+                    <span>진행률:</span>
+                    <span id="progressText">0 / 4 완료</span>
+                </div>
+            </div>
+
+            <!-- 진행률 프로그레스 바 -->
+            <div class="w-full bg-slate-100 rounded-full h-2 mb-6 overflow-hidden">
+                <div id="progressBar" class="bg-azure-500 h-2 rounded-full transition-all duration-300" style="width: 0%"></div>
+            </div>
+
+            <!-- 인터랙티브 체크리스트 항목 -->
+            <div class="space-y-3" id="checklistContainer">
+                <label class="checklist-item flex items-start gap-3.5 p-3.5 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer transition-colors select-none">
+                    <input type="checkbox" class="mt-0.5 w-5 h-5 rounded border-slate-300 text-azure-600 focus:ring-azure-500 cursor-pointer" data-step="1">
+                    <div class="text-sm sm:text-base text-slate-700 transition-all">
+                        <span class="font-semibold text-slate-900 mr-1">1단계.</span>
+                        <span>공식 시험 페이지 및 스터디 가이드 확인하기</span>
+                    </div>
+                </label>
+
+                <label class="checklist-item flex items-start gap-3.5 p-3.5 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer transition-colors select-none">
+                    <input type="checkbox" class="mt-0.5 w-5 h-5 rounded border-slate-300 text-azure-600 focus:ring-azure-500 cursor-pointer" data-step="2">
+                    <div class="text-sm sm:text-base text-slate-700 transition-all">
+                        <span class="font-semibold text-slate-900 mr-1">2단계.</span>
+                        <span>AI Skills Navigator로 무료 연습 평가 풀기</span>
+                    </div>
+                </label>
+
+                <label class="checklist-item flex items-start gap-3.5 p-3.5 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer transition-colors select-none">
+                    <input type="checkbox" class="mt-0.5 w-5 h-5 rounded border-slate-300 text-azure-600 focus:ring-azure-500 cursor-pointer" data-step="3">
+                    <div class="text-sm sm:text-base text-slate-700 transition-all">
+                        <span class="font-semibold text-slate-900 mr-1">3단계.</span>
+                        <span>Exam Sandbox로 실제 시험 UI 및 문제 유형 익숙해지기</span>
+                    </div>
+                </label>
+
+                <label class="checklist-item flex items-start gap-3.5 p-3.5 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer transition-colors select-none">
+                    <input type="checkbox" class="mt-0.5 w-5 h-5 rounded border-slate-300 text-azure-600 focus:ring-azure-500 cursor-pointer" data-step="4">
+                    <div class="text-sm sm:text-base text-slate-700 transition-all">
+                        <span class="font-semibold text-slate-900 mr-1">4단계.</span>
+                        <span>공식 시험 페이지에서 시험 일정 예약 및 응시하기</span>
+                    </div>
+                </label>
+            </div>
+
+            <!-- 시험 코드 안내 배너 -->
+            <div class="mt-6 p-4 rounded-xl bg-azure-50/80 border border-azure-200/80 flex items-start gap-3">
+                <svg class="w-5 h-5 text-azure-600 shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20">
+                    <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd"></path>
+                </svg>
+                <p class="text-xs sm:text-sm text-azure-900 leading-relaxed">
+                    <strong>시험 코드 안내:</strong> 본 안내는 기존 <strong>AI-900</strong> (Microsoft Certified: Azure AI Fundamentals) 자격 과정의 최신 업데이트 시험 코드인 <strong>AI-901</strong> 공식 자료를 기준으로 구성되어 있습니다.
+                </p>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- 푸터 -->
+    <footer class="bg-white border-t border-slate-200 py-6 px-4 sm:px-6 text-center text-xs sm:text-sm text-slate-500">
+        <div class="max-w-4xl mx-auto">
+            <p>Microsoft Certified: Azure AI Fundamentals (AI-900 / AI-901) 학생 시험 안내 페이지</p>
+            <p class="mt-1 text-slate-400">모든 링크는 Microsoft 공식 Learn 및 인증 포털로 연결됩니다.</p>
+        </div>
+    </footer>
+
+    <!-- 토스트 알림 (페이지 주소 복사 완료 메시지) -->
+    <div id="toastNotification" 
+         role="status" 
+         aria-live="polite"
+         class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 flex items-center gap-2.5 bg-slate-900 text-white px-5 py-3 rounded-xl shadow-lg border border-slate-700 text-sm font-medium opacity-0 pointer-events-none translate-y-3 transition-all duration-300">
+        <svg class="w-5 h-5 text-emerald-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+        </svg>
+        <span>주소가 복사되었습니다!</span>
+    </div>
+
+    <script>
+        /**
+         * 현재 페이지 URL을 클립보드에 복사하고 토스트 메시지를 표시합니다.
+         * iframe 및 다양한 브라우저 환경 호환성을 위해 execCommand fallback을 지원합니다.
+         */
+        let toastTimeout = null;
+
+        function copyPageUrl() {
+            const url = window.location.href;
+            
+            // 임시 textarea 생성하여 복사 처리 (iFrame 환경에서도 안정적으로 작동)
+            const tempInput = document.createElement('textarea');
+            tempInput.value = url;
+            tempInput.style.position = 'fixed';
+            tempInput.style.left = '-9999px';
+            tempInput.style.top = '0';
+            document.body.appendChild(tempInput);
+            tempInput.focus();
+            tempInput.select();
+
+            try {
+                const successful = document.execCommand('copy');
+                if (successful) {
+                    showToast();
+                } else if (navigator.clipboard) {
+                    navigator.clipboard.writeText(url).then(showToast);
+                }
+            } catch (err) {
+                if (navigator.clipboard) {
+                    navigator.clipboard.writeText(url).then(showToast).catch(() => {});
+                }
+            } finally {
+                document.body.removeChild(tempInput);
+            }
+        }
+
+        function showToast() {
+            const toast = document.getElementById('toastNotification');
+            if (!toast) return;
+
+            toast.classList.remove('opacity-0', 'translate-y-3', 'pointer-events-none');
+            toast.classList.add('opacity-100', 'translate-y-0');
+
+            if (toastTimeout) {
+                clearTimeout(toastTimeout);
+            }
+
+            toastTimeout = setTimeout(() => {
+                toast.classList.remove('opacity-100', 'translate-y-0');
+                toast.classList.add('opacity-0', 'translate-y-3', 'pointer-events-none');
+            }, 2500);
+        }
+
+        /**
+         * 학생용 시험 준비 체크리스트 상태 관리 및 로컬 스토리지 저장
+         */
+        document.addEventListener('DOMContentLoaded', () => {
+            const checkboxes = document.querySelectorAll('#checklistContainer input[type="checkbox"]');
+            const progressText = document.getElementById('progressText');
+            const progressBar = document.getElementById('progressBar');
+            const STORAGE_KEY = 'ai_fundamentals_checklist_v1';
+
+            // 저장된 체크 상태 불러오기
+            let savedState = {};
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (raw) savedState = JSON.parse(raw);
+            } catch (e) {
+                savedState = {};
+            }
+
+            function updateProgress() {
+                const total = checkboxes.length;
+                let checkedCount = 0;
+
+                checkboxes.forEach((cb) => {
+                    const label = cb.closest('.checklist-item');
+                    const textDiv = label.querySelector('div');
+
+                    if (cb.checked) {
+                        checkedCount++;
+                        label.classList.add('bg-azure-50/50', 'border-azure-200');
+                        label.classList.remove('border-slate-200');
+                        textDiv.classList.add('line-through', 'text-slate-400');
+                        textDiv.classList.remove('text-slate-700');
+                    } else {
+                        label.classList.remove('bg-azure-50/50', 'border-azure-200');
+                        label.classList.add('border-slate-200');
+                        textDiv.classList.remove('line-through', 'text-slate-400');
+                        textDiv.classList.add('text-slate-700');
+                    }
+                });
+
+                const percentage = Math.round((checkedCount / total) * 100);
+                progressText.textContent = `${checkedCount} / ${total} 완료`;
+                progressBar.style.width = `${percentage}%`;
+            }
+
+            // 초기 상태 적용 및 이벤트 바인딩
+            checkboxes.forEach((cb) => {
+                const step = cb.getAttribute('data-step');
+                if (savedState[step]) {
+                    cb.checked = true;
+                }
+
+                cb.addEventListener('change', () => {
+                    savedState[step] = cb.checked;
+                    try {
+                        localStorage.setItem(STORAGE_KEY, JSON.stringify(savedState));
+                    } catch (e) {}
+                    updateProgress();
+                });
+            });
+
+            updateProgress();
+        });
+    </script>
+</body>
+</html>
